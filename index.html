@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilingPulse — Magnificent 7 SEC 10-K / 10-Q Risk Factor Diff Radar (2026)</title>
+  <meta name="description" content="Track what NVDA, AAPL, MSFT, TSLA, META, AMZN, and GOOGL quietly added or expanded in their 2026 SEC 10-K & 10-Q Risk Factors. Automated 6-hour SEC EDGAR alerts." />
+  <meta property="og:title" content="FilingPulse — Automated SEC 10-K / 10-Q Risk Factor Diff Radar" />
+  <meta property="og:description" content="Live 2026 Magnificent 7 SEC Item 1A Risk Factor shifts with official sec.gov links and automated alerts." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-accent { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--surface-2); color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Ticker Bar */
+    .ticker-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .ticker-bar { grid-template-columns: 1fr; } }
+
+    .ticker-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      color: var(--text);
+    }
+    .ticker-card:hover { border-color: #475569; }
+    .ticker-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, var(--surface) 100%);
+    }
+
+    .ticker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ticker-sym { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em; }
+    .ticker-name { font-size: 0.78rem; color: var(--muted); }
+    .ticker-meta { font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-new { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .badge-exp { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .badge-upd { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    /* Main Diff Container */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .filter-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent-dark); color: #fff; border-color: var(--accent); }
+
+    .diff-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .diff-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .diff-title { font-size: 0.96rem; font-weight: 700; color: #fff; }
+    .score-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .diff-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px) { .diff-cols { grid-template-columns: 1fr; } }
+
+    .diff-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .diff-before {
+      background: rgba(148, 163, 184, 0.08);
+      border-left: 3px solid #64748b;
+      color: #cbd5e1;
+    }
+    .diff-after {
+      background: rgba(248, 113, 113, 0.1);
+      border-left: 3px solid var(--danger);
+      color: #f8fafc;
+    }
+
+    .diff-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sec-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .sec-link:hover { text-decoration: underline; }
+
+    /* Sandbox & Alert Funnel */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    textarea, input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">FP</div>
+        <div>
+          <div class="brand-title">FilingPulse <span class="badge badge-upd" style="margin-left:4px;">LIVE SEC DATA</span></div>
+          <div class="brand-sub" id="subtitleText">Automated SEC 10-K / 10-Q Risk Factor Diff &amp; Alert Engine</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill"><span class="dot"></span><span id="cronPillText">Auto-Polls SEC EDGAR · $0/mo Infra</span></div>
+        <button class="btn btn-sm" id="langToggleBtn" type="button">中文 / EN</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabRadarBtn" type="button" role="tab" aria-selected="true">1. Live 2026 SEC Diff Radar</button>
+      <button class="tab-btn" id="tabSandboxBtn" type="button" role="tab" aria-selected="false">2. Live Diff Engine Sandbox</button>
+      <button class="tab-btn" id="tabAlertsBtn" type="button" role="tab" aria-selected="false">3. Automated Pro Alerts ($9/mo)</button>
+    </nav>
+
+    <!-- TAB 1: LIVE 2026 SEC DIFF RADAR -->
+    <section class="panel active" id="panelRadar">
+      <div class="ticker-bar" id="tickerBar"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="activeCompanyTitle" style="font-size:1.1rem;font-weight:800;"></h2>
+            <div id="activeCompanyMeta" style="font-size:0.8rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+          <div id="filingLinksWrap" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <button class="filter-btn active" data-filter="ALL" type="button">All Shifts</button>
+          <button class="filter-btn" data-filter="NEW" type="button">NEW Risk</button>
+          <button class="filter-btn" data-filter="EXPANDED" type="button">EXPANDED</button>
+          <button class="filter-btn" data-filter="UPDATED" type="button">UPDATED</button>
+        </div>
+
+        <div id="diffListContainer"></div>
+
+        <div style="margin-top:16px;padding:14px 16px;border-radius:10px;background:linear-gradient(90deg, rgba(2,132,199,0.18) 0%, rgba(99,102,241,0.18) 100%);border:1px solid rgba(56,189,248,0.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;" id="ctaBannerTitle">Want Instant Automated Alerts for Your Own 20-Stock Watchlist?</div>
+            <div style="font-size:0.8rem;color:var(--muted);" id="ctaBannerSub">24/7 SEC EDGAR polling every 6 hours · Instant Email / Discord / Telegram alerts on new 10-K &amp; 10-Q Item 1A shifts.</div>
+          </div>
+          <button class="btn btn-accent" id="goToProTabBtn" type="button">Subscribe Pro ($9/mo) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE DIFF ENGINE SANDBOX -->
+    <section class="panel" id="panelSandbox">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 style="font-size:1.05rem;font-weight:800;">Test the FilingPulse Risk Diff Algorithm on Any Two Filings</h2>
+            <div style="font-size:0.8rem;color:var(--muted);">Paste any two paragraphs from a prior vs. latest 10-K/10-Q — runs the exact scoring &amp; topic classification logic locally.</div>
+          </div>
+          <button class="btn btn-accent btn-sm" id="runSandboxDiffBtn" type="button">Run Diff &amp; Score</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label" for="priorTextInput">Prior Year Filing (Item 1A Excerpt)</label>
+            <textarea id="priorTextInput" rows="7">Demand for our products depends on macroeconomic conditions and enterprise IT budgets.
+Changes in export controls or international trade policies could adversely affect our gross margins and international sales.</textarea>
+          </div>
+          <div>
+            <label class="field-label" for="latestTextInput">Latest Filing (Item 1A Excerpt)</label>
+            <textarea id="latestTextInput" rows="7">Demand for our products depends on macroeconomic conditions and enterprise IT budgets.
+The availability of data centers, energy, and capital to support AI infrastructure buildout is crucial, and expanding energy capacity is a complex multi-year process involving regulatory and construction challenges.
+Various modifications to U.S. tariffs, including Section 301 tariffs and potential Section 232 semiconductor sector measures, could materially adversely impact our supply chain and gross margins.</textarea>
+          </div>
+        </div>
+
+        <div id="sandboxResults"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUTOMATED PRO ALERTS & MONETIZATION -->
+    <section class="panel" id="panelAlerts">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">$0 / mo</div>
+          <div class="kpi-lbl">Infrastructure Cost (SEC EDGAR API + GitHub Actions + Pages)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">$9 / mo</div>
+          <div class="kpi-lbl">Pro Automated Watchlist Plan (Unlimited Tickers + Instant Alerts)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">12 Users</div>
+          <div class="kpi-lbl">Break-Even to Hit $108/mo Target Revenue</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 style="font-size:1.05rem;font-weight:800;">Configure Automated SEC Filing Alert (Preview)</h2>
+            <div style="font-size:0.8rem;color:var(--muted);">When deployed with the included GitHub Actions workflow, new 10-K/10-Q filings trigger automatic Webhook / Email alerts within hours.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="alertTickersInput">Watchlist Tickers (comma-separated)</label>
+            <input type="text" id="alertTickersInput" value="NVDA, AAPL, MSFT, TSLA, META" style="margin-bottom:12px;" />
+
+            <label class="field-label" for="alertChannelSelect">Automated Delivery Channel</label>
+            <select id="alertChannelSelect" style="margin-bottom:12px;">
+              <option value="discord">Discord / Slack Webhook (Instant JSON)</option>
+              <option value="telegram">Telegram Bot Push</option>
+              <option value="email">Daily Digest Email</option>
+            </select>
+
+            <label class="field-label" for="alertMinScore">Minimum Severity Threshold (0–100)</label>
+            <input type="text" id="alertMinScore" value="75" style="margin-bottom:12px;" />
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" id="previewAlertBtn" type="button">Preview Alert Payload</button>
+              <a class="btn btn-accent" href="https://lingyuk.gumroad.com/l/filingpulse-pro" target="_blank" rel="noopener noreferrer">Activate Pro Alerts ($9/mo) ↗</a>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">Generated Automated Alert Preview</label>
+            <textarea id="alertPayloadPreview" rows="11" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Paste your live Gumroad product URL here (e.g., 'https://xxx.gumroad.com/l/filingpulse-pro')
+      const GUMROAD_CHECKOUT_URL = 'https://lingyuk.gumroad.com/l/filingpulse-pro';
+
+      const SEC_DATA = {
+        NVDA: {
+          name: 'NVIDIA Corporation',
+          cik: '0001045810',
+          latestPeriod: 'FY2026 Form 10-K (Ended Jan 25, 2026)',
+          priorPeriod: 'FY2025 Form 10-K (Ended Jan 26, 2025)',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm',
+          riskScore: 94,
+          summaryZh: '新增電力／數據中心基建瓶頸警告，並首次披露 175 億美元私營 AI 生態投資及 OpenAI 協議變數。',
+          summaryEn: 'Added multi-year data center energy bottleneck warning & disclosed $17.5B private AI ecosystem investments with OpenAI deal uncertainty.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 95,
+              topic: 'Energy & Data Center Bottleneck',
+              titleEn: 'Multi-Year Energy & Data Center Capacity Constraints',
+              titleZh: '新增：數據中心電力與基建多年期瓶頸風險',
+              prior: 'Previously focused primarily on wafer foundry, CoWoS packaging, and component supply chain bottlenecks.',
+              latest: 'Explicitly warns that availability of data centers, energy, and capital for customer AI infrastructure buildouts is crucial, noting expanding energy capacity is a complex, multi-year process involving significant regulatory, technical, and construction challenges.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm'
+            },
+            {
+              type: 'NEW',
+              severity: 92,
+              topic: 'AI Ecosystem & Concentration',
+              titleEn: '$17.5B Private AI Investments & OpenAI Deal Uncertainty',
+              titleZh: '新增：175 億美元私營 AI 投資集中度及 OpenAI 協議變數',
+              prior: 'Strategic ecosystem investments were smaller in scale with no specific OpenAI partnership completion caveat.',
+              latest: 'Discloses $17.5B invested in private companies & infrastructure funds in FY2026 (including AI model makers purchasing NVIDIA products), explicitly stating there is no assurance an OpenAI investment/partnership agreement will be completed and flagging sector impairment risk.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 84,
+              topic: 'Export Controls & Tariffs',
+              titleEn: 'Export Controls, Tariffs & Gross Margin Pressure',
+              titleZh: '擴大：出口管制、關稅及毛利率按年下跌 3.9 個百分點',
+              prior: 'Flagged U.S. export licensing requirements and potential supply chain cost increases.',
+              latest: 'Expanded risk disclosure around unilateral/multilateral export controls and tariffs alongside FY2026 gross margin declining 3.9 points YoY to 71.1% (revenue $215.9B).',
+              url: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm'
+            }
+          ]
+        },
+        AAPL: {
+          name: 'Apple Inc.',
+          cik: '0000320193',
+          latestPeriod: 'FY2026 Form 10-K (Ended Sep 26, 2026) & Q2/Q3 10-Q',
+          priorPeriod: 'FY2025 Form 10-K (Ended Sep 27, 2025)',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm',
+          riskScore: 91,
+          summaryZh: '明確加入美國 232 條款半導體關稅調查風險、零件與算力供應緊張，並更新 App Store 上訴法院裁決。',
+          summaryEn: 'Added Section 232 semiconductor tariff investigation risk, active component/compute supply constraints, and Ninth Circuit App Store ruling.',
+          diffs: [
+            {
+              type: 'EXPANDED',
+              severity: 93,
+              topic: 'Tariffs & Trade Policy',
+              titleEn: 'U.S. Section 301 & Section 232 Semiconductor Tariff Risk',
+              titleZh: '擴大：美國 301 關稅及 232 條款半導體行業關稅調查風險',
+              prior: 'General disclosure regarding international trade disputes and potential tariffs.',
+              latest: 'Explicitly cites recent U.S. tariffs under Section 301 of the Trade Act of 1974 and warns of potential additional measures under the Section 232 semiconductor sector investigation and sector-based tariffs materially affecting financial condition.',
+              url: 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm'
+            },
+            {
+              type: 'NEW',
+              severity: 88,
+              topic: 'Supply & Compute Constraints',
+              titleEn: 'Active Component & Computing Resource Supply Constraints',
+              titleZh: '新增：明確警告正經歷零件與算力資源供應緊張及成本上升',
+              prior: 'Standard boilerplate noting components could be subject to shortages.',
+              latest: 'Added explicit mid-year Item 1A update (Q3 FY26 10-Q) stating Apple is actively experiencing a period of supply constraints and increasing costs for components and computing resources.',
+              url: 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm'
+            },
+            {
+              type: 'UPDATED',
+              severity: 81,
+              topic: 'App Store Litigation',
+              titleEn: 'Ninth Circuit Ruling on App Store Link-Out Commissions',
+              titleZh: '更新：第九巡迴上訴法院就 App Store 外部連結抽成裁決',
+              prior: 'April 2025 California District Court injunction pending appeal.',
+              latest: 'Discloses Dec 11, 2025 Ninth Circuit order upholding the 2025 injunction in part while confirming Apple may require parity and charge a commission on link-out purchases, remanded for further modification.',
+              url: 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm'
+            }
+          ]
+        },
+        MSFT: {
+          name: 'Microsoft Corporation',
+          cik: '0000789019',
+          latestPeriod: 'FY2026 Form 10-K (Ended Jun 30, 2026)',
+          priorPeriod: 'FY2025 Form 10-K (Ended Jun 30, 2025)',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm',
+          riskScore: 86,
+          summaryZh: '點出 AI 產品直接同「現有或潛在合作夥伴」競爭，並披露 OpenAI 相關證券投資損益大幅波動。',
+          summaryEn: 'Flags AI competition directly against current/potential partners and highlights sharp securities gain/loss swings tied to OpenAI Global, LLC.',
+          diffs: [
+            {
+              type: 'EXPANDED',
+              severity: 87,
+              topic: 'AI Partner-Competitor Risk',
+              titleEn: 'AI Offerings Competing Directly With Current Partners',
+              titleZh: '擴大：AI 產品與雲端巨頭、開源模型及「現有合作夥伴」直接競爭',
+              prior: 'Broadly listed hyperscalers and software vendors as cloud competitors.',
+              latest: 'Explicitly notes Microsoft AI offerings compete with hyperscalers, emerging competitors, and open-source offerings — "many of which are also current or potential partners."',
+              url: 'https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm'
+            },
+            {
+              type: 'UPDATED',
+              severity: 83,
+              topic: 'OpenAI Investment Volatility',
+              titleEn: 'Sharp Earnings Volatility From OpenAI Global, LLC Exposure',
+              titleZh: '更新：OpenAI 相關證券投資淨損益由虧損 49 億大幅波動至收益 106.97 億美元',
+              prior: 'Recorded $(4,901)M net loss from securities investments in the prior comparison period.',
+              latest: 'FY2026 filing (R49.htm) reports $10,697M net gains on securities investments alongside OpenAI Global, LLC partnership disclosures, highlighting growing non-operating earnings sensitivity.',
+              url: 'https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/R49.htm'
+            }
+          ]
+        },
+        TSLA: {
+          name: 'Tesla, Inc.',
+          cik: '0001318605',
+          latestPeriod: 'Q3 2026 Form 10-Q (Ended Sep 30, 2026) & FY2025 10-K',
+          priorPeriod: 'FY2024 Form 10-K Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm',
+          riskScore: 92,
+          summaryZh: '新增 Robotaxi 及 2026 年 9 月無軚盤 Cybercab 商業化風險，並警告報復性關稅影響車價及能源合約執行。',
+          summaryEn: 'Added Robotaxi & steering-wheel-free Cybercab (Sep 2026) adoption risk, plus retaliatory tariff impact on pricing & energy contracts.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 94,
+              topic: 'Autonomous Fleet & Cybercab',
+              titleEn: 'Robotaxi & Steering-Wheel-Free Cybercab Commercialization Risk',
+              titleZh: '新增：Robotaxi 與無軚盤／踏板 Cybercab（2026 年 9 月）市場接受度風險',
+              prior: 'Focused on general FSD software development and regulatory approval timelines.',
+              latest: 'Explicitly ties future growth to consumer acceptance of autonomous driving solutions and Robotaxi as a preferable option amid growing competition, alongside the planned September 2026 Cybercab launch without steering wheels or pedals (and $4.08B FSD/software deferred revenue as of Sep 30, 2026).',
+              url: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 89,
+              topic: 'Tariffs & Energy Contracts',
+              titleEn: 'Retaliatory Tariffs Impacting Vehicle Pricing & Energy Contracts',
+              titleZh: '擴大：各國報復性關稅衝擊產品定價及現有能源合約執行',
+              prior: 'General warning on international trade policy and component import duties.',
+              latest: 'States that retaliatory tariffs on U.S. exports and further U.S. tariff increases have directly impacted product pricing (potentially harming demand), while Q3 2026 filing (R24.htm) warns tariff/incentive changes may impact transaction prices or execution of existing energy contracts.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/R24.htm'
+            }
+          ]
+        },
+        META: {
+          name: 'Meta Platforms, Inc.',
+          cik: '0001326801',
+          latestPeriod: 'Q3 2026 Form 10-Q (Ended Sep 30, 2026) & FY2025 10-K',
+          priorPeriod: 'FY2024 Form 10-K Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm',
+          riskScore: 90,
+          summaryZh: '喺 Q3 2026 10-Q 新增「Agentic AI 工具付款功能」合規風險，並披露歐盟 DMA 2 億歐元罰款與 EU AI Act 衝擊。',
+          summaryEn: 'Added "agentic AI tools" payment regulatory risk in Q3 2026 10-Q and disclosed EUR 200M EU DMA fine & EU AI Act exposure.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 93,
+              topic: 'Agentic AI & Payments Regulation',
+              titleEn: 'Regulatory Exposure From Agentic AI Tools & Payments Infrastructure',
+              titleZh: '新增：用戶透過「Agentic AI 工具」進行交易與付款嘅額外監管風險',
+              prior: 'Covered traditional messaging and in-app digital goods payment processing.',
+              latest: 'Q3 2026 Form 10-Q Item 1A explicitly adds "agentic AI tools" alongside payments infrastructure and messaging services for purchasing goods/sending money, warning payment-related activities subject Meta to costly regulatory actions.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 88,
+              topic: 'EU DMA Fine & AI Act',
+              titleEn: 'EUR 200M EU DMA Non-Compliance Fine & EU AI Act / UK DMCC Stack',
+              titleZh: '擴大：歐盟 DMA「付費免廣告」模式被判違規罰款 2 億歐元及 EU AI Act 合規衝擊',
+              prior: 'Noted March 2024 European Commission DMA investigation and July 2024 preliminary findings.',
+              latest: 'Discloses European Commission final decision imposing a EUR 200M fine over the "subscription for no ads" model under DMA Article 5(2), while expanding Item 1A regulatory risk to bundle DMA, DSA, UK OSA, EU AI Act, and UK DMCC.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R20.htm'
+            }
+          ]
+        },
+        AMZN: {
+          name: 'Amazon.com, Inc.',
+          cik: '0001018724',
+          latestPeriod: 'Q3 2026 Form 10-Q (Ended Sep 30, 2026) & Q1 2026 10-Q',
+          priorPeriod: 'Q1 2026 / FY2025 Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm',
+          riskScore: 95,
+          summaryZh: '半年內長期能源衍生合約暴增逾 3 倍至 6.9 億 MWh（18 年期），並披露與 OpenAI 擴展 1,000 億美元 AWS 晶片合約責任。',
+          summaryEn: 'Energy derivative contracts surged 3.4x in 6 months to 690M MWh (18-yr avg), plus $100B AWS-OpenAI expansion with AWS chip performance obligations.',
+          diffs: [
+            {
+              type: 'EXPANDED',
+              severity: 96,
+              topic: 'Energy Derivatives & $220B CapEx',
+              titleEn: 'Long-Term Energy Contracts Tripled to 690M MWh (18-Year Avg Duration)',
+              titleZh: '擴大：長期能源衍生合約 6 個月內由 2 億急增至 6.9 億 MWh（平均剩餘 18 年）',
+              prior: 'As of March 31, 2026 (Q1 10-Q), energy contract quantities subject to derivative fair value accounting were ~200M MWh (15-year average duration).',
+              latest: 'As of September 30, 2026 (R17.htm), energy derivative contracts jumped to ~690M MWh (18-year weighted-average duration, mostly delivered beyond 10 years), alongside ~$220B expected 2026 cash CapEx (Q3 8-K).',
+              url: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/R17.htm'
+            },
+            {
+              type: 'NEW',
+              severity: 93,
+              topic: 'AWS–OpenAI Chip Commitments',
+              titleEn: '$100B AWS–OpenAI Commercial Expansion & AWS Chip Performance Obligations',
+              titleZh: '新增：與 OpenAI 擴展 1,000 億美元（8 年期）協議，含 AWS 自研晶片效能合約責任',
+              prior: 'Existing $38.0B multi-year commercial arrangement with OpenAI.',
+              latest: 'Q1 2026 Form 10-Q discloses AWS and OpenAI Group PBC expanded their commitment by $100.0B over 8.0 years, explicitly including contractual obligations tied to the performance of AWS chips.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm'
+            }
+          ]
+        },
+        GOOGL: {
+          name: 'Alphabet Inc.',
+          cik: '0001652044',
+          latestPeriod: 'Q3 2026 Form 10-Q (Ended Sep 30, 2026) & Q2 2026 10-Q',
+          priorPeriod: 'FY2025 Form 10-K Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm',
+          riskScore: 89,
+          summaryZh: '明確警告司法部反壟斷敗訴已導致法院強制修改商業協議與產品整合，且 9 個月內長期基建資產暴增 1,313 億美元。',
+          summaryEn: 'Explicitly warns DOJ antitrust rulings have resulted in court-ordered remedies altering commercial agreements, while long-lived assets jumped $131.3B in 9 months.',
+          diffs: [
+            {
+              type: 'EXPANDED',
+              severity: 91,
+              topic: 'DOJ Antitrust Remedies',
+              titleEn: 'Court-Ordered Remedies Altering Search, AdTech & Android Agreements',
+              titleZh: '擴大：司法部及各州反壟斷裁決已導致法院命令大幅修改商業協議與產品功能',
+              prior: 'Disclosed ongoing DOJ and state antitrust litigation regarding Search, AdTech, and Play Store.',
+              latest: 'Q3 2026 Form 10-Q states adverse competition rulings have resulted, and may in the future result, in court-ordered remedies mandating substantial alterations to commercial agreements, product integrations, and functionality (plus August 2026 court approval of the 50-state Google Play settlement).',
+              url: 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm'
+            },
+            {
+              type: 'UPDATED',
+              severity: 85,
+              topic: 'AI Infrastructure CapEx Surge',
+              titleEn: 'Long-Lived Assets Jumped +50% (+$131.3B) in 9 Months to $393.1B',
+              titleZh: '更新：長期基建與設備資產 9 個月內急升 50% 至 3,931 億美元，並新增環境信用義務披露',
+              prior: 'Total long-lived assets (property/equipment & operating leases) stood at $261.8B as of Dec 31, 2025.',
+              latest: 'Surged to $393.1B as of Sep 30, 2026 ($302.2B U.S. / $90.9B International), while Q2 2026 10-Q adds FASB ASU 2026-02 environmental credit obligations assessment.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm'
+            }
+          ]
+        },
+        PLTR: {
+          name: 'Palantir Technologies Inc.',
+          cik: '0001321655',
+          latestPeriod: 'Q3 2026 Form 10-Q (Filed Nov 2, 2026) & FY2025 10-K',
+          priorPeriod: 'Q1 2025 / FY2024 Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm',
+          riskScore: 91,
+          summaryZh: 'Q3 2026 財報披露管理層 10b5-1 交易分歧（董事長 Peter Thiel 設 400 萬股買入計劃，CEO Karp 設 708 萬股減持計劃），並擴展 Sovereign AI 風險範圍。',
+          summaryEn: 'Q3 2026 10-Q reveals opposing 10b5-1 plans (Chairman Peter Thiel 4M-share buy plan vs. CEO Karp 7.08M-share sell plan) plus Sovereign AI expansion.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 94,
+              topic: 'Insider 10b5-1 Divergence',
+              titleEn: 'Opposing Aug 2026 Rule 10b5-1 Plans: Thiel 4M-Share Buy vs. Karp 7.08M-Share Sell',
+              titleZh: '新增：2026 年 8 月高層 10b5-1 交易計劃罕見分歧（Thiel 擬買 400 萬股 vs Karp 擬沽 708 萬股）',
+              prior: 'Prior filings tracked routine executive sales under earlier 10b5-1 schedules.',
+              latest: 'Q3 2026 10-Q (R21.htm) discloses PLTR Holdings II LLC (Peter Thiel) adopted a Rule 10b5-1 plan on Aug 19, 2026 for potential purchase of up to 4,000,000 Class A shares (through Dec 16, 2027), while CEO Alexander Karp adopted a Aug 27, 2026 plan for potential sale of up to 7,080,177 shares.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/R21.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 86,
+              topic: 'Sovereign AI & Gov Concentration',
+              titleEn: 'Quarterly Revenue Surpassed $2.31B (+96% YoY) With Sovereign AI Risk Scope',
+              titleZh: '擴大：單季營收首破 23.13 億美元（按年增 96%，美國政府佔 9.53 億），風險範圍擴至 Sovereign AI',
+              prior: 'Focused primarily on commercial AIP adoption and existing U.S. defense contracts.',
+              latest: 'Q3 2026 revenue hit $2.313B (U.S. Gov up 96% YoY to $953M), while forward-looking risk disclosures explicitly expand to Sovereign AI alongside AIP third-party LLM connectivity.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm'
+            }
+          ]
+        },
+        COIN: {
+          name: 'Coinbase Global, Inc.',
+          cik: '0001679788',
+          latestPeriod: 'Q3 2026 Form 10-Q (Ended Sep 30, 2026) & Q1/Q2 10-Q',
+          priorPeriod: 'FY2025 Form 10-K (Filed Feb 12, 2026)',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1679788/000167978826000054/coin-20260331.htm',
+          riskScore: 89,
+          summaryZh: '披露 2026 年 5 月「AI 時代重組計劃」、穩定幣收入會計重分類，並擴展預測市場及 19.6 億美元法幣／穩定幣貸款應收帳。',
+          summaryEn: 'Discloses May 2026 AI-era Restructuring Plan, stablecoin revenue reclassification, prediction markets expansion & $1.96B stablecoin loan receivables.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 91,
+              topic: 'AI-Era Restructuring & Accounting Shift',
+              titleEn: 'May 2026 Restructuring Plan & Stablecoin Revenue Reclassification',
+              titleZh: '新增：2026 年 5 月「AI 時代」重組計劃及企業穩定幣餘額收入會計重分類',
+              prior: 'Corporate payment stablecoin balance revenue was presented inside Net Revenue; no 2026 restructuring plan.',
+              latest: 'Following Q1 (-$394.1M) and Q2 (-$359.5M) 2026 net losses, Coinbase announced a May 5, 2026 Restructuring Plan to "optimize operations for the AI era," and reclassified corporate payment stablecoin balance revenue from Net Revenue to Other Revenue.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 85,
+              topic: 'Prediction Markets & Stablecoin Credit',
+              titleEn: 'Expansion Into Prediction Markets & $1.96B Stablecoin Loan Receivables',
+              titleZh: '擴大：進軍預測市場與衍生品，法幣及支付穩定幣貸款應收帳達 19.6 億美元',
+              prior: 'Core focus on spot crypto trading and institutional custody.',
+              latest: 'Highlights rapid growth across derivatives, prediction markets, and DEX trading under "Everything Exchange," while Q3 2026 filing (R58.htm) reports $1,958.5M in fiat and payment stablecoin loan receivables.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/R58.htm'
+            }
+          ]
+        }
+      };
+
+      let lang = 'zh';
+      let activeTicker = 'NVDA';
+      let activeFilter = 'ALL';
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function renderTickerBar() {
+        const bar = document.getElementById('tickerBar');
+        bar.innerHTML = '';
+        Object.entries(SEC_DATA).forEach(([sym, info]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ticker-card' + (sym === activeTicker ? ' selected' : '');
+          btn.innerHTML = `
+            <div class="ticker-top">
+              <span class="ticker-sym">${sym}</span>
+              <span class="score-box">Risk Δ ${info.riskScore}/100</span>
+            </div>
+            <div class="ticker-name">${info.name}</div>
+            <div class="ticker-meta">${lang === 'zh' ? info.summaryZh : info.summaryEn}</div>
+          `;
+          btn.addEventListener('click', () => {
+            activeTicker = sym;
+            renderTickerBar();
+            renderActiveCompany();
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderActiveCompany() {
+        const info = SEC_DATA[activeTicker];
+        document.getElementById('activeCompanyTitle').textContent = `${activeTicker} — ${info.name}`;
+        document.getElementById('activeCompanyMeta').textContent = `${info.priorPeriod}  →  ${info.latestPeriod}`;
+
+        const linksWrap = document.getElementById('filingLinksWrap');
+        linksWrap.innerHTML = `
+          <a class="btn btn-sm" href="${info.priorUrl}" target="_blank" rel="noopener noreferrer">Prior SEC Filing ↗</a>
+          <a class="btn btn-accent btn-sm" href="${info.latestUrl}" target="_blank" rel="noopener noreferrer">Latest 2026 10-K ↗</a>
+        `;
+
+        const container = document.getElementById('diffListContainer');
+        container.innerHTML = '';
+        const filtered = info.diffs.filter((d) => activeFilter === 'ALL' || d.type === activeFilter);
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;padding:12px 0;">No items match filter "${activeFilter}" for ${activeTicker}.</div>`;
+          return;
+        }
+
+        filtered.forEach((d) => {
+          const badgeCls = d.type === 'NEW' ? 'badge-new' : (d.type === 'EXPANDED' ? 'badge-exp' : 'badge-upd');
+          const div = document.createElement('div');
+          div.className = 'diff-item';
+          div.innerHTML = `
+            <div class="diff-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge ${badgeCls}">${d.type}</span>
+                <span class="diff-title">${lang === 'zh' ? d.titleZh : d.titleEn}</span>
+              </div>
+              <span class="score-box">Severity ${d.severity}</span>
+            </div>
+            <div style="font-size:0.76rem;color:var(--accent);font-weight:600;">Topic: ${d.topic}</div>
+            <div class="diff-cols">
+              <div class="diff-box diff-before">
+                <div class="diff-label">${lang === 'zh' ? '上一年度披露（Prior）' : 'Prior Filing Baseline'}</div>
+                ${d.prior}
+              </div>
+              <div class="diff-box diff-after">
+                <div class="diff-label">${lang === 'zh' ? '最新 2026 財報異動（Latest）' : 'Latest 2026 Filing Shift'}</div>
+                ${d.latest}
+              </div>
+            </div>
+            <a class="sec-link" href="${d.url}" target="_blank" rel="noopener noreferrer">Verify on Official SEC.gov EDGAR ↗</a>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      // Sandbox live diff engine
+      const TOPIC_RULES = [
+        ['Tariffs & Export Controls', ['tariff', 'section 301', 'section 232', 'export', 'sanction']],
+        ['Energy & Supply Bottleneck', ['energy', 'power', 'data center', 'supply', 'capacity']],
+        ['AI & Partner Risk', ['ai', 'openai', 'anthropic', 'model', 'partner', 'impairment']],
+        ['Litigation & Antitrust', ['injunction', 'court', 'antitrust', 'litigation', 'regulatory']]
+      ];
+
+      function jaccardSim(a, b) {
+        const setA = new Set(a.toLowerCase().match(/[a-z0-9]+/g) || []);
+        const setB = new Set(b.toLowerCase().match(/[a-z0-9]+/g) || []);
+        if (!setA.size || !setB.size) return 0;
+        let inter = 0;
+        setA.forEach((w) => { if (setB.has(w)) inter++; });
+        return inter / (setA.size + setB.size - inter);
+      }
+
+      function runSandboxDiff() {
+        const oldLines = document.getElementById('priorTextInput').value.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+        const newLines = document.getElementById('latestTextInput').value.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+        const out = document.getElementById('sandboxResults');
+        out.innerHTML = '';
+
+        const findings = [];
+        newLines.forEach((nl) => {
+          let best = 0;
+          let matchedOld = '';
+          oldLines.forEach((ol) => {
+            const sim = jaccardSim(ol, nl);
+            if (sim > best) { best = sim; matchedOld = ol; }
+          });
+          if (best >= 0.85) return; // Unchanged
+          const type = best < 0.35 ? 'NEW' : 'EXPANDED';
+          const low = nl.toLowerCase();
+          const topics = TOPIC_RULES.filter(([, kws]) => kws.some((k) => low.includes(k))).map(([name]) => name);
+          const score = Math.min(98, (type === 'NEW' ? 88 : 74) + (topics.length ? 8 : 0));
+          findings.push({ type, score, topics: topics.length ? topics : ['General Risk'], sim: best, matchedOld, nl });
+        });
+
+        if (!findings.length) {
+          out.innerHTML = '<div style="color:var(--success);font-weight:600;padding:8px 0;">No material changes detected (all paragraphs ≥ 85% similar).</div>';
+          return;
+        }
+
+        findings.forEach((f) => {
+          const div = document.createElement('div');
+          div.className = 'diff-item';
+          div.innerHTML = `
+            <div class="diff-head">
+              <div><span class="badge ${f.type === 'NEW' ? 'badge-new' : 'badge-exp'}">${f.type}</span> <strong style="margin-left:6px;">${f.topics.join(' · ')}</strong></div>
+              <span class="score-box">Score ${f.score}/100 (Sim ${(f.sim * 100).toFixed(0)}%)</span>
+            </div>
+            <div class="diff-box diff-after" style="margin-top:6px;">${f.nl}</div>
+          `;
+          out.appendChild(div);
+        });
+      }
+
+      function generateAlertPreview() {
+        const tickers = document.getElementById('alertTickersInput').value.trim() || 'NVDA, AAPL';
+        const channel = document.getElementById('alertChannelSelect').value;
+        const minScore = document.getElementById('alertMinScore').value.trim() || '75';
+        const sample = {
+          engine: 'FilingPulse GitHub Actions Cron (6h)',
+          delivery_channel: channel,
+          watchlist: tickers.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean),
+          min_severity_threshold: Number(minScore) || 75,
+          triggered_alert_example: {
+            ticker: 'AAPL',
+            form: '10-K',
+            severity: 93,
+            change_type: 'EXPANDED',
+            headline: 'Added U.S. Section 232 semiconductor sector tariff investigation risk',
+            sec_url: SEC_DATA.AAPL.latestUrl
+          }
+        };
+        document.getElementById('alertPayloadPreview').value = JSON.stringify(sample, null, 2);
+      }
+
+      // Tabs
+      const tabPairs = [
+        [document.getElementById('tabRadarBtn'), document.getElementById('panelRadar')],
+        [document.getElementById('tabSandboxBtn'), document.getElementById('panelSandbox')],
+        [document.getElementById('tabAlertsBtn'), document.getElementById('panelAlerts')]
+      ];
+      tabPairs.forEach(([btn, panel]) => {
+        btn.addEventListener('click', () => {
+          tabPairs.forEach(([b, p]) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            p.classList.toggle('active', on);
+          });
+        });
+      });
+
+      // Filters
+      document.querySelectorAll('#filterRow .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('#filterRow .filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderActiveCompany();
+        });
+      });
+
+      // Language toggle
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        document.getElementById('subtitleText').textContent =
+          lang === 'zh'
+            ? '全自動 SEC 10-K / 10-Q 風險因子跨年異動雷達（零伺服器成本）'
+            : 'Automated SEC 10-K / 10-Q Risk Factor Diff & Alert Engine';
+        renderTickerBar();
+        renderActiveCompany();
+      });
+
+      document.getElementById('runSandboxDiffBtn').addEventListener('click', () => {
+        runSandboxDiff();
+        showToast(lang === 'zh' ? '已完成異動比對與風險評分！' : 'Diff & risk scoring complete!');
+      });
+
+      document.getElementById('goToProTabBtn').addEventListener('click', () => {
+        if (GUMROAD_CHECKOUT_URL) {
+          window.open(GUMROAD_CHECKOUT_URL, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        document.getElementById('tabAlertsBtn').click();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('previewAlertBtn').addEventListener('click', () => {
+        generateAlertPreview();
+        showToast(lang === 'zh' ? '已生成自動化警報設定預覽！' : 'Generated automated alert payload!');
+      });
+
+      // Boot
+      renderTickerBar();
+      renderActiveCompany();
+      runSandboxDiff();
+      generateAlertPreview();
+    })();
+  </script>
+</body>
+</html>

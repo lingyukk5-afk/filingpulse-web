@@ -817,6 +817,72 @@ Various modifications to U.S. tariffs, including Section 301 tariffs and potenti
               url: 'https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/R58.htm'
             }
           ]
+        },
+        ORCL: {
+          name: 'Oracle Corporation',
+          cik: '0001341439',
+          latestPeriod: 'Q1 FY2027 Form 10-Q (Ended Aug 31, 2026) & FY2026 10-K',
+          priorPeriod: 'FY2026 Form 10-K (Ended May 31, 2026)',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm',
+          riskScore: 91,
+          summaryZh: '單季普通股及資本公積急增 210 億美元並發行 49.5 億強制可換股優先股，另披露 15 至 19 年期表外數據中心租約承擔。',
+          summaryEn: 'Common stock/APIC jumped $21.1B in one quarter alongside $4.95B mandatory convertible preferred stock & 15–19 yr off-balance-sheet data center leases.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 93,
+              topic: 'AI CapEx Dilution & Preferred Stock',
+              titleEn: '$21.1B Single-Quarter Equity Surge & $4.95B 6.50% Mandatory Convertible Preferred',
+              titleZh: '新增：單季股本及資本公積大增 210.8 億美元（股數增至 30.24 億股）及 49.5 億美元強制可換股優先股',
+              prior: 'Common stock & APIC stood at $43.24B (2,880M shares) as of May 31, 2026.',
+              latest: 'Q1 FY2027 10-Q (Aug 31, 2026) reports Common stock & APIC surging to $64.32B (3,024M shares outstanding) alongside $4.954B in 6.50% Series D Mandatory Convertible Preferred Stock to finance AI cloud buildout.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 88,
+              topic: 'Off-Balance-Sheet Data Center Leases',
+              titleEn: '15-to-19-Year Off-Balance-Sheet Data Center Lease Commitments',
+              titleZh: '擴大：披露 15 至 19 年期未反映於資產負債表之數據中心長期租約承擔',
+              prior: 'Standard cloud infrastructure capital expenditure disclosures.',
+              latest: 'Discloses substantial data center arrangements expected to commence between Q4 FY26 and FY28 for terms of 15 to 19 years not yet reflected on condensed consolidated balance sheets.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm'
+            }
+          ]
+        },
+        AVGO: {
+          name: 'Broadcom Inc.',
+          cik: '0001730168',
+          latestPeriod: 'Oct 26, 2026 Form 8-K & Q3 FY2026 10-Q (Earnings Dec 9, 2026)',
+          priorPeriod: 'FY2025 Form 10-K Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm',
+          riskScore: 94,
+          summaryZh: '10 月底 8-K 披露為自研 AI 機櫃租賃 SPV 提供「殘值擔保（或然負債）」，Q3 10-Q 亦明確警告若 AI 客戶未能錄得足夠利潤支撐開支將衝擊訂單。',
+          summaryEn: 'Oct 26 8-K discloses a residual value "Backstop" contingent liability to a new AI-rack SPV; Q3 10-Q flags risk if AI customers cannot profit enough to fund CapEx.',
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 95,
+              topic: 'AI Rack SPV Residual Value Backstop',
+              titleEn: 'New Contingent Liability: Residual Value "Backstop" for AI-Rack SPV',
+              titleZh: '新增：為自研 AI 加速器機櫃租賃新設 SPV 提供殘值擔保（或然負債）',
+              prior: 'Standard direct semiconductor sales and enterprise software licensing.',
+              latest: 'Oct 26, 2026 Form 8-K discloses Broadcom arranged for financial partners to take on custom AI-rack purchase/lease agreements and is providing residual value support ("Backstop" contingent liability) to a newly formed Special Purpose Vehicle (SPV).',
+              url: 'https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm'
+            },
+            {
+              type: 'EXPANDED',
+              severity: 90,
+              topic: 'AI Customer ROI & Tariff Risk',
+              titleEn: 'Explicit Warning on AI Customers Unable to Generate Profit to Fund CapEx',
+              titleZh: '擴大：明確警告若 AI 客戶無法產生足夠利潤支撐開支而削單，將重大打擊現金流',
+              prior: 'General warning on hyperscaler customer concentration.',
+              latest: 'Q3 FY2026 10-Q (as Q3 AI chip revenue hit $16.7B, +221% YoY) warns that if AI customers are unable to generate a profit required to support their expenditures and cancel/delay orders, it could materially hurt results, cash flow, and stock price.',
+              url: 'https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm'
+            }
+          ]
         }
       };
 

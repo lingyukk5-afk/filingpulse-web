@@ -683,7 +683,7 @@
       <div class="page-intro">
         <div>
           <h1 class="page-h1">Cross-Company Risk Heatmap</h1>
-          <p class="page-sub">Compare structural risk disclosures side-by-side across 11 major U.S. stocks. Click any highlighted cell to jump straight to its official SEC citation.</p>
+          <p class="page-sub">Compare structural risk disclosures side-by-side across 12 major U.S. stocks. Click any highlighted cell to jump straight to its official SEC citation.</p>
         </div>
       </div>
 
@@ -1180,6 +1180,37 @@
               prior: 'Recorded $(4,901)M net loss from securities investments in the prior comparison period.',
               latest: 'FY2026 filing (R49.htm) reports $10,697M net gains on securities investments alongside OpenAI Global, LLC partnership disclosures, highlighting growing non-operating earnings sensitivity.',
               url: 'https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/R49.htm'
+            }
+          ]
+        },
+        ADBE: {
+          name: 'Adobe Inc.',
+          cik: '0000796343',
+          latestForm: 'Dec 2026 8-K/A & Q3 10-Q',
+          latestPeriod: 'Dec 2, 2026 Form 8-K/A & Q3 FY2026 10-Q (Earnings Dec 9)',
+          priorPeriod: 'FY2025 Form 10-K Baseline',
+          latestUrl: 'https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm',
+          priorUrl: 'https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm',
+          riskScore: 88,
+          heatmap: { energy: 0, tariffs: 0, partner: 84, reg: 88, capex: 0, insider: 0 },
+          diffs: [
+            {
+              type: 'NEW',
+              severity: 90,
+              sourceLabel: 'SEC EDGAR · Form 8-K/A · Item 5.02 (Filed Dec 2, 2026 · adbe-20260902.htm)',
+              title: 'Historic CEO Transition Effective Dec 1, 2026 (Anil Chakravarthy Takes Helm)',
+              prior: 'Shantanu Narayen served as CEO for 18 years; succession committee formed in March 2026.',
+              latest: 'Dec 2, 2026 Form 8-K/A files the CEO Promotion Letter (Nov 27, 2026) confirming Anil Chakravarthy assumed the President & CEO role on Dec 1, 2026 as Narayen moved to Executive Chair — making Dec 9 earnings the first test of new leadership.',
+              url: 'https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm'
+            },
+            {
+              type: 'UPDATED',
+              severity: 86,
+              sourceLabel: 'SEC EDGAR · Q3 FY2026 Form 10-Q · Legal Proceedings (adbe-20260828.htm)',
+              title: 'FTC / DOJ ROSCA Subscription Cancellation Action & Figma Securities Appeal',
+              prior: 'Initial FTC Civil Investigative Demand regarding subscription cancellation disclosures.',
+              latest: 'Q3 FY2026 10-Q updates active FTC/DOJ enforcement exposure under ROSCA regarding subscription cancellation flows, alongside plaintiff appeal in the Figma competitive-disclosure securities class action.',
+              url: 'https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm'
             }
           ]
         }
